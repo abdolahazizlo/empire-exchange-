@@ -1,41 +1,38 @@
 const form = document.querySelector("#order-form");
-const preview = document.querySelector("#preview");
+const statusBox = document.querySelector("#preview");
+const submitButton = form.querySelector('button[type="submit"]');
 
-form.addEventListener("submit", (event) => {
+form.addEventListener("submit", async (event) => {
   event.preventDefault();
-
-  const side = document.querySelector("#side").value;
-  const currency = document.querySelector("#currency").value;
-  const amount = document.querySelector("#amount").value;
-  const method = document.querySelector("#contact-method").value;
-  const contact = document.querySelector("#contact").value.trim();
-  const note = document.querySelector("#note").value.trim();
-
   if (!form.reportValidity()) return;
 
-  const rows = [
-    ["نوع درخواست", side],
-    ["ارز", currency],
-    ["مقدار تقریبی", amount],
-    ["روش تماس", method],
-    ["راه تماس واردشده", contact],
-    ["توضیحات", note || "—"]
-  ];
+  submitButton.disabled = true;
+  submitButton.textContent = "در حال ارسال…";
+  statusBox.hidden = false;
+  statusBox.textContent = "درخواست در حال ارسال است…";
 
-  preview.replaceChildren();
-  const heading = document.createElement("h3");
-  heading.textContent = "پیش‌نمایش محلی درخواست";
-  preview.append(heading);
+  try {
+    const body = new URLSearchParams(new FormData(form)).toString();
+    const response = await fetch("/", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body
+    });
 
-  rows.forEach(([label, value]) => {
-    const line = document.createElement("p");
-    line.textContent = label + ": " + value;
-    preview.append(line);
-  });
+    if (!response.ok) throw new Error("submission_failed");
 
-  const warning = document.createElement("p");
-  warning.textContent = "این فقط پیش‌نمایش داخل همین مرورگر است؛ اطلاعات به هیچ سروری ارسال یا ذخیره نشده است.";
-  preview.append(warning);
-  preview.hidden = false;
-  preview.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    form.reset();
+    statusBox.replaceChildren();
+    const heading = document.createElement("h3");
+    heading.textContent = "درخواست ارسال شد";
+    const message = document.createElement("p");
+    message.textContent = "درخواست شما برای بررسی اولیه ثبت شد. این ثبت به معنی تأیید سفارش یا انجام معامله نیست.";
+    statusBox.append(heading, message);
+  } catch {
+    statusBox.textContent = "ارسال انجام نشد. ممکن است فرم هنوز روی میزبان فعال نشده باشد؛ لطفاً بعداً دوباره تلاش کنید.";
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = "ارسال درخواست برای بررسی";
+    statusBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
 });

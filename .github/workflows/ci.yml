@@ -1,0 +1,29 @@
+name: Validate AZ Exchange
+on:
+  push:
+    branches:
+      - main
+      - rebuild/az-exchange-2026-12-28
+  pull_request:
+    branches:
+      - main
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        run: npm install
+      - name: Check JavaScript syntax
+        run: |
+          node --check server.js
+          node --check app.js
+          node --check admin.js
+          node --check request-schema.js
+      - name: Run validation tests
+        run: npm test

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Empire Exchange؛ سامانه ثبت و پیگیری درخواست‌های آزمایشی ارز.">
+  <title>Empire Exchange | ثبت درخواست ارز</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Empire Exchange">
+      <span class="brand-mark">E</span>
+      <span><strong>EMPIRE</strong><small>EXCHANGE</small></span>
+    </a>
+    <span class="demo-label">نسخه آزمایشی</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">ساده، شفاف، قابل پیگیری</div>
+      <h1>درخواست ارزی خود را<br><span>ثبت کنید</span></h1>
+      <p>درخواست خود را برای بررسی اولیه ارسال کنید. ثبت درخواست به معنی تأیید نرخ، پذیرش سفارش یا انجام معامله نیست.</p>
+      <a class="primary-link" href="#order">ثبت درخواست <span>←</span></a>
+    </section>
+
+    <section class="notice" role="note">
+      <strong>مهم:</strong> این سامانه در مرحله آزمایشی است. فعلاً پرداخت، حواله، نگهداری پول یا معامله واقعی انجام نمی‌شود. اطلاعات کارت بانکی، رمز، تصویر مدارک و اطلاعات حساس را وارد نکنید.
+    </section>
+
+    <section class="order-section" id="order">
+      <div class="section-heading">
+        <div class="eyebrow">فرم درخواست</div>
+        <h2>مشخصات درخواست</h2>
+        <p>فقط اطلاعات لازم برای تماس و بررسی اولیه را وارد کنید.</p>
+      </div>
+
+      <form id="order-form">
+        <div class="field-grid">
+          <label>نوع درخواست
+            <select id="side" name="request-type" required>
+              <option value="خرید ارز">خرید ارز</option>
+              <option value="فروش ارز">فروش ارز</option>
+            </select>
+          </label>
+          <label>ارز موردنظر
+            <select id="currency" name="currency" required>
+              <option value="دلار آمریکا (USD)">دلار آمریکا (USD)</option>
+              <option value="یورو (EUR)">یورو (EUR)</option>
+              <option value="لیر ترکیه (TRY)">لیر ترکیه (TRY)</option>
+              <option value="پوند (GBP)">پوند (GBP)</option>
+            </select>
+          </label>
+          <label>مقدار تقریبی
+            <input id="amount" name="amount" type="number" min="1" step="any" inputmode="decimal" placeholder="مثلاً 500" required>
+          </label>
+          <label>روش تماس ترجیحی
+            <select id="contact-method" name="contact-method" required>
+              <option value="تلفن">تلفن</option>
+              <option value="واتساپ">واتساپ</option>
+              <option value="تلگرام">تلگرام</option>
+            </select>
+          </label>
+          <label class="full">شماره تماس یا شناسه پیام‌رسان
+            <input id="contact" name="contact" type="text" maxlength="80" autocomplete="off" placeholder="شماره یا شناسه تماس" required>
+          </label>
+          <label class="full">توضیحات (اختیاری)
+            <textarea id="note" name="note" rows="3" maxlength="500" placeholder="توضیحات غیرحساس درباره درخواست"></textarea>
+          </label>
+          <label class="full consent">
+            <input type="checkbox" name="privacy-consent" value="yes" required>
+            <span>موافقم اطلاعات تماس و درخواست من فقط برای بررسی و پیگیری همین درخواست ارسال و استفاده شود.</span>
+          </label>
+        </div>
+        <button class="submit-button" type="submit">ارسال درخواست برای بررسی</button>
+        <p class="form-footnote">ارسال درخواست رایگان است و تعهدی برای انجام معامله ایجاد نمی‌کند.</p>
+      </form>
+      <div id="preview" class="preview" hidden aria-live="polite"></div>
+    </section>
+
+    <section class="steps">
+      <div class="eyebrow">مراحل رسیدگی</div>
+      <div class="step-list">
+        <article><span>01</span><div><h3>ثبت درخواست</h3><p>درخواست در سامانه ثبت می‌شود.</p></div></article>
+        <article><span>02</span><div><h3>بررسی اولیه</h3><p>درخواست توسط مدیر بررسی می‌شود؛ پذیرش آن قطعی نیست.</p></div></article>
+        <article><span>03</span><div><h3>پیگیری</h3><p>در صورت امکان، برای هماهنگی با شما تماس گرفته می‌شود.</p></div></article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© Empire Exchange</span>
+    <span>نسخه آزمایشی — بدون خدمات مالی واقعی · <a href="/admin" rel="nofollow">ورود مدیر</a></span>
+  </footer>
+</body>
+</html>

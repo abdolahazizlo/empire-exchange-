@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#101827">
+  <title>مدیریت درخواست‌ها | Empire Exchange</title>
+  <link rel="stylesheet" href="/admin.css">
+  <script src="/admin.js" defer></script>
+</head>
+<body>
+  <main class="admin-shell">
+    <header class="admin-header">
+      <a href="/" class="back-link">← بازگشت به سایت</a>
+      <span class="eyebrow">پنل خصوصی مدیر</span>
+      <h1>مدیریت درخواست‌ها</h1>
+      <p>اطلاعات تماس مشتریان محرمانه است. فقط مدیر مجاز باید از این صفحه استفاده کند.</p>
+    </header>
+
+    <section class="panel" id="login-panel">
+      <h2>ورود مدیر</h2>
+      <label for="admin-token">کلید دسترسی مدیر</label>
+      <input id="admin-token" type="password" autocomplete="off" placeholder="کلید محرمانه سرور">
+      <button id="login-button" type="button">ورود و مشاهده درخواست‌ها</button>
+      <p id="login-status" role="status" aria-live="polite"></p>
+      <p class="hint">کلید فقط در حافظه همین صفحه نگهداری می‌شود و ذخیره دائمی نمی‌شود.</p>
+    </section>
+
+    <section class="panel" id="requests-panel" hidden>
+      <div class="toolbar">
+        <h2>درخواست‌های ثبت‌شده</h2>
+        <div>
+          <button id="refresh-button" class="secondary" type="button">به‌روزرسانی</button>
+          <button id="logout-button" class="secondary" type="button">خروج</button>
+        </div>
+      </div>
+      <p id="admin-status" role="status" aria-live="polite"></p>
+      <div id="requests-list" class="requests-list"></div>
+    </section>
+  </main>
+</body>
+</html>

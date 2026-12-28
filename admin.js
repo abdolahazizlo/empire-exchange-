@@ -3,6 +3,7 @@ let adminToken = "";
 const loginPanel = document.querySelector("#login-panel");
 const requestsPanel = document.querySelector("#requests-panel");
 const tokenInput = document.querySelector("#admin-token");
+const loginStatus = document.querySelector("#login-status");
 const statusLine = document.querySelector("#admin-status");
 const list = document.querySelector("#requests-list");
 
@@ -86,14 +87,9 @@ function renderRequests(items) {
 
 async function loadRequests() {
   setMessage("در حال دریافت درخواست‌ها…");
-  try {
-    const data = await api("/api/admin/requests?limit=100");
-    renderRequests(data.requests);
-    setMessage(`${data.requests.length} درخواست نمایش داده شد.`);
-  } catch (error) {
-    setMessage(error.message);
-    if (error.message.includes("دسترسی")) logout();
-  }
+  const data = await api("/api/admin/requests?limit=100");
+  renderRequests(data.requests);
+  setMessage(`${data.requests.length} درخواست نمایش داده شد.`);
 }
 
 function logout() {
@@ -102,23 +98,32 @@ function logout() {
   requestsPanel.hidden = true;
   loginPanel.hidden = false;
   list.replaceChildren();
+  loginStatus.textContent = "";
   setMessage("");
 }
 
-document.querySelector("#login-button").addEventListener("click", async () => {
+async function login() {
   adminToken = tokenInput.value.trim();
   if (adminToken.length < 32) {
-    setMessage("کلید دسترسی باید حداقل ۳۲ نویسه باشد.");
+    loginStatus.textContent = "کلید دسترسی باید حداقل ۳۲ نویسه باشد.";
     return;
   }
+  loginStatus.textContent = "در حال بررسی کلید…";
   try {
     await loadRequests();
     loginPanel.hidden = true;
     requestsPanel.hidden = false;
-  } catch {
-    logout();
+  } catch (error) {
+    adminToken = "";
+    loginStatus.textContent = error.message;
   }
-});
+}
 
-document.querySelector("#refresh-button").addEventListener("click", loadRequests);
+document.querySelector("#login-button").addEventListener("click", login);
+tokenInput.addEventListener("keydown", event => {
+  if (event.key === "Enter") login();
+});
+document.querySelector("#refresh-button").addEventListener("click", async () => {
+  try { await loadRequests(); } catch (error) { setMessage(error.message); }
+});
 document.querySelector("#logout-button").addEventListener("click", logout);

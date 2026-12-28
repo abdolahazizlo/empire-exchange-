@@ -11,7 +11,7 @@ const { requestSchema, statusSchema } = require("./request-schema");
 
 const app = express();
 const port = Number(process.env.PORT || 3000);
-const host = process.env.HOST || "127.0.0.1";
+const host = process.env.HOST || "0.0.0.0";
 const adminToken = process.env.ADMIN_API_TOKEN || "";
 
 if (!Number.isInteger(port) || port < 1 || port > 65535) {
@@ -54,6 +54,14 @@ const submitLimiter = rateLimit({
   standardHeaders: "draft-7",
   legacyHeaders: false,
   message: { error: "تعداد درخواست‌ها زیاد است. کمی بعد دوباره تلاش کنید." }
+});
+
+const adminLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 60,
+  standardHeaders: "draft-7",
+  legacyHeaders: false,
+  message: { error: "تعداد تلاش‌های پنل مدیریت زیاد است." }
 });
 
 function requireAdmin(req, res, next) {
@@ -107,6 +115,8 @@ app.post("/api/requests", submitLimiter, (req, res) => {
     request: { id, status: "در انتظار بررسی", createdAt: now }
   });
 });
+
+app.use("/api/admin", adminLimiter);
 
 app.get("/api/admin/requests", requireAdmin, (req, res) => {
   const limit = Math.min(Math.max(Number.parseInt(req.query.limit, 10) || 50, 1), 100);

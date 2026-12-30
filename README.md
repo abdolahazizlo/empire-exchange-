@@ -7,6 +7,7 @@ A Persian RTL, mobile-friendly static prototype for collecting exchange/order re
 - Required-field and positive-amount validation.
 - Netlify Forms submission (exchange-request) with a honeypot field.
 - Persian success page and clear non-transactional disclaimer.
+- No live rate panel: no rate-provider API key is configured, so the prototype does not display market rates.
 
 ## Deployment
 The site is designed for Netlify static hosting from the repository root. Netlify Forms must be enabled for the site and the form must be detected during a deploy. After deploying this branch, submit a test request and verify it appears in Netlify Forms before treating submissions as persisted.

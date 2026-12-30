@@ -15,8 +15,8 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:18px}.field{display:flex;fle
 <body><div class="wrap"><header class="top"><div class="brand"><div class="mark">ا</div><span>EMPIRE EXCHANGE</span></div><span class="tag">سامانه ثبت درخواست</span></header>
 <main><section class="hero"><div class="eyebrow">شروع ساده، شفاف و مرحله‌به‌مرحله</div><h1>درخواست تبادل خود را ثبت کنید</h1><p>اطلاعات درخواستتان را وارد کنید تا برای بررسی و هماهنگی با شما تماس گرفته شود.</p></section>
 <section class="panel"><div class="panel-head"><h2>فرم ثبت درخواست</h2><span class="step">مرحله ۱ از ۱ · ثبت اطلاعات</span></div>
-<form name="exchange-request" method="POST" action="/success.html" data-netlify="true" netlify-honeypot="bot-field">
-<input type="hidden" name="form-name" value="exchange-request"><p hidden><label>این قسمت را خالی بگذارید: <input name="bot-field"></label></p>
+<form name="exchange-request" method="POST" action="https://formspree.io/f/xrpkjnyz">
+<input type="hidden" name="_next" value="https://abdolahazizlo.github.io/empire-exchange-/success.html"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
 <div class="field"><label for="requestType">نوع درخواست *</label><select id="requestType" name="نوع درخواست" required><option value="">انتخاب کنید</option><option>خرید</option><option>فروش</option><option>تبدیل ارز به ارز</option></select></div>
 <div class="field"><label for="asset">ارز یا دارایی موردنظر *</label><input id="asset" name="ارز یا دارایی" placeholder="مثلاً دلار، یورو، لیر..." required maxlength="60"></div>
 <div class="field"><label for="amount">مقدار موردنظر *</label><input id="amount" name="مقدار" type="number" min="0.000001" step="any" inputmode="decimal" placeholder="مقدار را وارد کنید" required></div>
